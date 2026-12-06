@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+const {
+  title = 'George Ochieng | Computer Science, Cybersecurity & AI',
+  description = 'George Ochieng is a Computer Science student exploring cybersecurity, artificial intelligence and practical software engineering.',
+  canonical = 'https://georgeochiengcs.github.io/',
+  current = ''
+} = Astro.props;
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'George Ochieng',
+  url: 'https://georgeochiengcs.github.io/',
+  sameAs: [
+    'https://github.com/georgeochiengcs',
+    'https://www.instagram.com/georgeochiengcs/'
+  ],
+  description
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101216" />
+    <meta name="description" content={description} />
+    <meta name="author" content="George Ochieng" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="George Ochieng" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="/" aria-label="George Ochieng home">G<span>.</span> OCHIENG</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/" aria-current={current === 'home' ? 'page' : undefined}>Home</a>
+          <a href="/about/" aria-current={current === 'about' ? 'page' : undefined}>About</a>
+          <a href="/projects/" aria-current={current === 'projects' ? 'page' : undefined}>Projects</a>
+          <a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>Contact</a>
+        </nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <span>© {new Date().getFullYear()} George Ochieng. Built with intention.</span>
+        <span class="footer-tags">CYBERSECURITY / AI / ENGINEERING</span>
+      </div>
+    </footer>
+  </body>
+</html>
