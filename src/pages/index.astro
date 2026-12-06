@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+const description = 'George Ochieng — Computer Science student at Egerton University, exploring cybersecurity, artificial intelligence and practical engineering.';
+---
+<BaseLayout current="home" title="George Ochieng | Building. Understanding. Securing." description={description}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Computer Science · Egerton University</div>
+        <h1>Building.<br />Understanding.<br /><span class="accent">Securing.</span></h1>
+        <p class="lede">I’m George Ochieng — a Computer Science student exploring the systems behind modern technology, with a growing focus on cybersecurity and artificial intelligence.</p>
+        <div class="actions">
+          <a class="button" href="/projects/">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="/about/">A little about me</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <strong>Current direction</strong>
+        Learning by building, investigating how systems work, and developing the foundations to make intelligent technology more secure.
+        <div class="tag-list">
+          <span class="tag">COMPUTER SCIENCE</span>
+          <span class="tag">CYBERSECURITY</span>
+          <span class="tag">ARTIFICIAL INTELLIGENCE</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Areas of focus</div><h2>Curiosity with direction.</h2></div>
+        <p class="section-note">A connected set of interests, explored through coursework, independent study and practical projects.</p>
+      </div>
+      <div class="grid-3">
+        <article class="tile"><span class="number">01 / FOUNDATIONS</span><h3>Computer Science</h3><p>Understanding computation from programming and data structures to operating systems, networks and computer architecture.</p></article>
+        <article class="tile"><span class="number">02 / DEFENCE</span><h3>Cybersecurity</h3><p>Developing practical security foundations through networking, Linux, system behaviour and defensive security concepts.</p></article>
+        <article class="tile"><span class="number">03 / WHAT'S NEXT</span><h3>Artificial Intelligence</h3><p>Exploring intelligent systems and the engineering questions that emerge when AI meets security and real-world software.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div><div class="kicker">Selected work</div><h2>Learning in practice.</h2></div>
+        <a class="inline-link" href="/projects/">View all projects ↗</a>
+      </div>
+      <div class="project-grid">
+        <article class="project-card"><span class="number">PROJECT / 01</span><h3>Network Subnet Calculator</h3><p>A Java command-line utility for IPv4 subnetting, CIDR conversions, subnet and host requirement calculations, and network address validation.</p><a class="project-link" href="https://github.com/georgeochiengcs/Network_Subnet_Calculator" target="_blank" rel="noreferrer">View repository ↗</a></article>
+        <article class="project-card"><span class="number">PROJECT / 02</span><h3>University Course Registration System</h3><p>An object-oriented Java CLI project modelling university courses, student enrolment, departments, professors and role-based user structures.</p><a class="project-link" href="https://github.com/georgeochiengcs/Uni_Course_Registration_System" target="_blank" rel="noreferrer">View repository ↗</a></article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div><div class="kicker">The approach</div><h2>Understand first.<br />Build deliberately.</h2></div>
+      <div class="copy"><p>I value understanding the reasoning beneath a working solution. That means asking questions, learning the fundamentals, testing ideas and documenting progress — not simply collecting tools or credentials.</p><p>This site is a living record of that process: the projects I build, the concepts I explore and the direction I'm working towards.</p><a class="inline-link" href="/about/">More about my journey ↗</a></div>
+    </div>
+  </section>
+</BaseLayout>
