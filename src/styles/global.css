@@ -82,3 +82,8 @@ h2 { margin: 8px 0 0; font-size: clamp(2rem, 4.5vw, 3.7rem); letter-spacing: -.0
   .detail-row { grid-template-columns: 1fr; gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+
+.quote-section { padding: 84px 0 96px; border-top: 1px solid var(--line); }
+.quote-inner { max-width: 900px; }
+.quote-inner blockquote { margin: 20px 0 14px; padding-left: 28px; border-left: 2px solid var(--accent); color: var(--text); font-size: clamp(1.8rem, 4.2vw, 3.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -.055em; }
+.quote-inner cite { display: block; padding-left: 30px; color: var(--muted); font-size: .82rem; font-style: normal; letter-spacing: .08em; }
