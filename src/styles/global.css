@@ -88,3 +88,9 @@ h2 { margin: 8px 0 0; font-size: clamp(2rem, 4.5vw, 3.7rem); letter-spacing: -.0
 .quote-inner { max-width: 900px; }
 .quote-inner blockquote { margin: 20px 0 14px; padding-left: 28px; border-left: 2px solid var(--accent); color: var(--text); font-size: clamp(1.8rem, 4.2vw, 3.4rem); font-weight: 600; line-height: 1.2; letter-spacing: -.055em; }
 .quote-inner cite { display: block; padding-left: 30px; color: var(--muted); font-size: .82rem; font-style: normal; letter-spacing: .08em; }
+
+/* Home page: Current Direction links */
+.tag { display: inline-flex; align-items: center; transition: border-color .2s ease, color .2s ease; }
+.tag:hover { border-color: var(--accent); color: var(--accent); }
+.tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-color: var(--accent); color: var(--accent); }
+.tile[id] { scroll-margin-top: 32px; }
