@@ -94,3 +94,18 @@ h2 { margin: 8px 0 0; font-size: clamp(2rem, 4.5vw, 3.7rem); letter-spacing: -.0
 .tag:hover { border-color: var(--accent); color: var(--accent); }
 .tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-color: var(--accent); color: var(--accent); }
 .tile[id] { scroll-margin-top: 32px; }
+
+/* Briefly identify the destination of Current Direction navigation */
+.tile[id]:target h3 {
+  animation: destination-highlight 1.4s ease-out;
+}
+@keyframes destination-highlight {
+  0%, 30% { color: var(--accent); }
+  100% { color: var(--text); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tile[id]:target h3 {
+    animation: none;
+    color: var(--accent);
+  }
+}
