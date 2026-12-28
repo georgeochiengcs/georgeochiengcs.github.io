@@ -95,17 +95,17 @@ h2 { margin: 8px 0 0; font-size: clamp(2rem, 4.5vw, 3.7rem); letter-spacing: -.0
 .tag:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-color: var(--accent); color: var(--accent); }
 .tile[id] { scroll-margin-top: 32px; }
 
-/* Briefly identify the destination of Current Direction navigation */
-.tile[id]:target h3 {
-  animation: destination-highlight 1.4s ease-out;
+/* Highlight the destination card after anchor scrolling settles */
+.tile.is-destination-highlight {
+  animation: destination-border-highlight 1.2s ease-out;
 }
-@keyframes destination-highlight {
-  0%, 30% { color: var(--accent); }
-  100% { color: var(--text); }
+@keyframes destination-border-highlight {
+  0%, 25% { border-color: var(--accent); }
+  100% { border-color: var(--line); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .tile[id]:target h3 {
+  .tile.is-destination-highlight {
     animation: none;
-    color: var(--accent);
+    border-color: var(--accent);
   }
 }
