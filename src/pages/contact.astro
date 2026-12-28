@@ -7,12 +7,112 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <h1>Good work starts<br /><span class="accent">with a conversation.</span></h1>
     <p>I'm always glad to connect with people interested in computer science, cybersecurity, AI, learning and building useful things.</p>
   </section>
-  <section class="section">
-    <div class="wrap detail-list">
-      <div class="detail-row"><strong>GitHub</strong><p>Code, projects and ongoing technical work — <a class="inline-link" href="https://github.com/georgeochiengcs" target="_blank" rel="noopener noreferrer">@georgeochiengcs ↗</a></p></div>
-      <div class="detail-row"><strong>LinkedIn</strong><p>Professional profile and connect — <a class="inline-link" href="https://www.linkedin.com/in/george-ochieng-cs/" target="_blank" rel="noopener noreferrer">george-ochieng-cs ↗</a></p></div>
-      <div class="detail-row"><strong>Kaggle</strong><p>Data science, datasets and machine learning exploration — <a class="inline-link" href="https://www.kaggle.com/ochienggeo" target="_blank" rel="noopener noreferrer">@ochienggeo ↗</a></p></div>
-      <div class="detail-row"><strong>Instagram</strong><p>Connect — <a class="inline-link" href="https://www.instagram.com/georgeochiengcs/" target="_blank" rel="noopener noreferrer">@georgeochiengcs ↗</a></p></div>
+
+  <section class="section contact-section">
+    <div class="wrap">
+      <div class="contact-heading">
+        <div class="kicker">Find me online</div>
+        <p>Different spaces, shared curiosity. Choose where you'd like to connect.</p>
+      </div>
+
+      <nav class="contact-links" aria-label="Social and professional profiles">
+        <a class="contact-link" href="https://github.com/georgeochiengcs" target="_blank" rel="noopener noreferrer" aria-label="Visit George's GitHub profile">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.76 2.01 3.39 1.54.1-.72.39-1.21.7-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.04-1.14 3.04-1.14.61 1.53.23 2.67.12 2.95.71.78 1.14 1.77 1.14 2.99 0 4.27-2.6 5.21-5.08 5.49.4.35.75 1.02.75 2.06v3.07c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/></svg>
+          </span>
+          <span class="contact-copy">
+            <span class="contact-name">GitHub</span>
+            <span class="contact-description">Code, projects and ongoing technical work</span>
+            <span class="contact-handle">@georgeochiengcs</span>
+          </span>
+          <span class="contact-action"><span>Explore</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span>
+        </a>
+
+        <a class="contact-link" href="https://www.linkedin.com/in/george-ochieng-cs/" target="_blank" rel="noopener noreferrer" aria-label="Visit George's LinkedIn profile">
+          <span class="contact-icon linkedin-mark" aria-hidden="true">in</span>
+          <span class="contact-copy">
+            <span class="contact-name">LinkedIn</span>
+            <span class="contact-description">Professional connections and career journey</span>
+            <span class="contact-handle">george-ochieng-cs</span>
+          </span>
+          <span class="contact-action"><span>Connect</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span>
+        </a>
+
+        <a class="contact-link" href="https://www.kaggle.com/ochienggeo" target="_blank" rel="noopener noreferrer" aria-label="Visit George's Kaggle profile">
+          <span class="contact-icon kaggle-mark" aria-hidden="true">K</span>
+          <span class="contact-copy">
+            <span class="contact-name">Kaggle</span>
+            <span class="contact-description">Data science, datasets and machine learning exploration</span>
+            <span class="contact-handle">@ochienggeo</span>
+          </span>
+          <span class="contact-action"><span>Explore</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span>
+        </a>
+
+        <a class="contact-link" href="https://www.instagram.com/georgeochiengcs/" target="_blank" rel="noopener noreferrer" aria-label="Visit George's Instagram profile">
+          <span class="contact-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="contact-copy">
+            <span class="contact-name">Instagram</span>
+            <span class="contact-description">A little more of my world beyond the work</span>
+            <span class="contact-handle">@georgeochiengcs</span>
+          </span>
+          <span class="contact-action"><span>Follow</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8"/></svg></span>
+        </a>
+      </nav>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .contact-heading { margin-bottom: 28px; }
+  .contact-heading p { max-width: 560px; margin: 8px 0 0; color: var(--muted); }
+  .contact-links { display: grid; border-top: 1px solid var(--line); }
+  .contact-link {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 22px;
+    padding: 22px 18px;
+    border-bottom: 1px solid var(--line);
+    transition: background .2s ease, border-color .2s ease, padding .2s ease;
+  }
+  .contact-link:hover, .contact-link:focus-visible {
+    background: var(--panel);
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+  .contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .contact-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .contact-icon svg { width: 23px; height: 23px; }
+  .linkedin-mark { font-size: 1.35rem; font-weight: 800; letter-spacing: -.08em; }
+  .kaggle-mark { font-size: 1.45rem; font-weight: 750; letter-spacing: -.08em; }
+  .contact-copy { display: grid; gap: 2px; min-width: 0; }
+  .contact-name { color: var(--text); font-weight: 750; letter-spacing: -.02em; }
+  .contact-description { color: var(--muted); font-size: .88rem; }
+  .contact-handle { color: var(--dim); font-size: .78rem; }
+  .contact-action { display: inline-flex; align-items: center; gap: 9px; color: var(--muted); font-size: .75rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+  .contact-action svg { width: 16px; height: 16px; fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+  .contact-link:hover .contact-icon, .contact-link:focus-visible .contact-icon { color: var(--accent); border-color: var(--accent); background: var(--panel-soft); }
+  .contact-link:hover .contact-action, .contact-link:focus-visible .contact-action { color: var(--accent); }
+  .contact-link:hover .contact-action svg, .contact-link:focus-visible .contact-action svg { transform: translate(2px, -2px); }
+  @media (max-width: 600px) {
+    .contact-link { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 14px; padding: 19px 10px; }
+    .contact-icon { width: 42px; height: 42px; }
+    .contact-description { font-size: .8rem; }
+    .contact-action span { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .contact-link, .contact-icon, .contact-action svg { transition: none; }
+  }
+</style>
