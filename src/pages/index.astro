@@ -63,4 +63,56 @@ const description = 'George Ochieng, also known as Rez — a Computer Science st
       <cite>— Palmer</cite>
     </div>
   </section>
+  <script>
+    const directionLinks = document.querySelectorAll('.hero-aside .tag-list a[href^="#"]');
+    let pendingHighlight = null;
+
+    directionLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+
+        if (pendingHighlight) pendingHighlight.cancel();
+        const startY = window.scrollY;
+        let fallbackTimer;
+        let noMovementTimer;
+
+        const cleanup = () => {
+          document.removeEventListener('scrollend', onScrollEnd);
+          window.removeEventListener('scroll', onScroll);
+          clearTimeout(fallbackTimer);
+          clearTimeout(noMovementTimer);
+        };
+
+        const highlight = () => {
+          cleanup();
+          target.classList.remove('is-destination-highlight');
+          void target.offsetWidth;
+          target.classList.add('is-destination-highlight');
+          pendingHighlight = null;
+        };
+
+        const onScrollEnd = () => highlight();
+        const onScroll = () => {
+          clearTimeout(noMovementTimer);
+          if (!('onscrollend' in document)) {
+            clearTimeout(fallbackTimer);
+            fallbackTimer = setTimeout(highlight, 180);
+          }
+        };
+
+        pendingHighlight = { cancel: cleanup };
+        if ('onscrollend' in document) {
+          document.addEventListener('scrollend', onScrollEnd, { once: true });
+          noMovementTimer = setTimeout(() => {
+            if (window.scrollY === startY) highlight();
+          }, 250);
+        } else {
+          window.addEventListener('scroll', onScroll);
+          fallbackTimer = setTimeout(highlight, 180);
+        }
+      });
+    });
+  </script>
+
 </BaseLayout>
