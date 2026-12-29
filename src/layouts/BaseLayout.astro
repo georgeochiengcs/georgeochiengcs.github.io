@@ -25,8 +25,24 @@ const personSchema = {
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('go-theme');
+          const theme = ['system', 'light', 'dark'].includes(savedTheme)
+            ? savedTheme
+            : 'system';
+
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme =
+            theme === 'system' ? '' : theme;
+        } catch {
+          document.documentElement.dataset.theme = 'system';
+        }
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101216" />
+    <meta name="theme-color" content="#101216" id="theme-color" />
     <meta name="description" content={description} />
     <meta name="author" content="George Ochieng" />
     <link rel="canonical" href={canonical} />
@@ -83,6 +99,16 @@ const personSchema = {
 
       <div class="sidebar-bottom">
         <span class="sidebar-status"><span></span> OPEN TO CONNECTION</span>
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="Theme preference: System. Activate to change theme."
+          title="Theme preference: System"
+          data-theme-toggle
+        >
+          <span class="theme-icon" aria-hidden="true">◐</span>
+          <span class="theme-label">System</span>
+        </button>
         <span class="sidebar-signature">CYBERSECURITY / AI / ENGINEERING</span>
       </div>
     </aside>
@@ -153,6 +179,81 @@ const personSchema = {
           closeMobileMenu();
         }
       }, { passive: true });
+
+      // Theme preference: System → Light → Dark → System
+      const themeToggle = document.querySelector('[data-theme-toggle]');
+      const themeIcon = themeToggle?.querySelector('.theme-icon');
+      const themeLabel = themeToggle?.querySelector('.theme-label');
+      const themeColor = document.getElementById('theme-color');
+
+      const themes = ['system', 'light', 'dark'];
+
+      const themeDetails = {
+        system: { label: 'System', icon: '◐' },
+        light: { label: 'Light', icon: '☀' },
+        dark: { label: 'Dark', icon: '☾' },
+      };
+
+      const systemPreference = window.matchMedia(
+        '(prefers-color-scheme: dark)'
+      );
+
+      let currentTheme = themes.includes(
+        document.documentElement.dataset.theme
+      )
+        ? document.documentElement.dataset.theme
+        : 'system';
+
+      const updateTheme = () => {
+        const root = document.documentElement;
+        const details = themeDetails[currentTheme];
+
+        root.dataset.theme = currentTheme;
+        root.style.colorScheme =
+          currentTheme === 'system' ? '' : currentTheme;
+
+        if (themeIcon) themeIcon.textContent = details.icon;
+        if (themeLabel) themeLabel.textContent = details.label;
+
+        const description =
+          `Theme preference: ${details.label}. Activate to change theme.`;
+
+        themeToggle?.setAttribute('aria-label', description);
+        themeToggle?.setAttribute('title', `Theme preference: ${details.label}`);
+
+        const isLight = currentTheme === 'light' ||
+          (currentTheme === 'system' && !systemPreference.matches);
+
+        themeColor?.setAttribute(
+          'content',
+          isLight ? '#f5f6f2' : '#101216'
+        );
+      };
+
+      themeToggle?.addEventListener('click', () => {
+        const currentIndex = themes.indexOf(currentTheme);
+        currentTheme = themes[(currentIndex + 1) % themes.length];
+
+        try {
+          localStorage.setItem('go-theme', currentTheme);
+        } catch {
+          // Theme still works for this page if storage is unavailable.
+        }
+
+        updateTheme();
+      });
+
+      if (systemPreference.addEventListener) {
+        systemPreference.addEventListener('change', () => {
+          if (currentTheme === 'system') updateTheme();
+        });
+      } else {
+        systemPreference.addListener(() => {
+          if (currentTheme === 'system') updateTheme();
+        });
+      }
+
+      updateTheme();
     </script>
   </body>
 </html>
