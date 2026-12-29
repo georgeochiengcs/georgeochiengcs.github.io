@@ -145,7 +145,7 @@ const personSchema = {
         const touch = event.changedTouches[0];
         const deltaX = touch.clientX - touchStartX;
         const deltaY = Math.abs(touch.clientY - touchStartY);
-        if (touchStartX <= 24 && deltaX > 70 && deltaY < 60) {
+        if (touchStartX >= 28 && touchStartX <= 56 && deltaX > 70 && deltaY < 60) {
           document.body.classList.add('mobile-menu-open');
           menuToggle?.setAttribute('aria-expanded', 'true');
           menuToggle?.setAttribute('aria-label', 'Close navigation menu');
